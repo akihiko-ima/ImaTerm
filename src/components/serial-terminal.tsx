@@ -185,7 +185,7 @@ export default function App() {
   useEffect(() => {
     const term = terminalRef.current
     if (!term) return
-    term.writeln(`${DIM}Web Serial Terminal — 左のサイドバーでポートを選択して接続してください。${RESET}`)
+    term.writeln(`${DIM}ImaTerm — 左のサイドバーでポートを選択して接続してください。${RESET}`)
     term.writeln(`${DIM}Ctrl+Shift+C でコピー / Ctrl+Shift+V で貼り付け${RESET}`)
   }, [])
 
