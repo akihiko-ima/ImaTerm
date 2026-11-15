@@ -175,7 +175,7 @@ export function ConnectionSidebar(props: ConnectionSidebarProps) {
           <Cable className="size-4" />
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-semibold">Web Serial Terminal</p>
+          <p className="text-sm font-semibold">ImaTerm</p>
           <p className="text-[11px] text-muted-foreground">UART console in your browser</p>
         </div>
         <div className="ml-auto">

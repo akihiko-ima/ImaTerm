@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Web Serial Terminal",
+  title: "ImaTerm",
   description:
     "ブラウザだけで動く UART シリアルターミナル。Web Serial API でデバイスと直接通信し、ZMODEM によるファイル転送にも対応。",
 };
