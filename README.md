@@ -52,6 +52,19 @@ ZMODEM（`rz` / `sz`）でファイルも送受信できます。
 > - 115200 bps では最大で約 11 KB/秒です（1 MB で約 1 分半）。大きなファイルは `scp` などを使ってください
 > - 使っている zmodem.js は再送に対応していないので、データの化けを見つけると転送を中止します。もう一度転送してください
 
+## プライバシー
+
+ImaTerm は、利用状況を知るために Google アナリティクス 4 を使用しています。
+
+- 収集する情報: アクセス数、セッションの統計、おおよその位置情報、ブラウザとデバイスの情報
+- Cookie: 訪問者を区別するために `_ga` などを使用します
+- 収集しない情報: シリアル通信の内容、キー入力、転送ファイル、保存したログ
+
+データは Google に送信され、処理されます。詳しくは
+[Google のサービスを使用するサイトやアプリから収集した情報の Google による使用](https://policies.google.com/technologies/partner-sites?hl=ja)
+をご覧ください。
+計測を望まない場合は、[オプトアウト アドオン](https://tools.google.com/dlpage/gaoptout?hl=ja)を利用できます。
+
 ## 🛠️ 開発
 
 ```sh
@@ -61,6 +74,14 @@ npm run build   # 本番ビルド
 npm run start   # ビルドしたものを起動
 npm run lint
 ```
+
+### 環境変数
+
+| 名前 | 説明 |
+| --- | --- |
+| `NEXT_PUBLIC_GA_ID` | Google アナリティクス 4 の測定 ID（`G-` で始まる文字列）。未設定なら計測しません |
+
+手元で試すときは `.env.example` を `.env.local` にコピーして値を書きます。計測が動くのは本番ビルド（`npm run build` → `npm run start`）だけです。値はビルド時に埋め込まれるので、変更したら再ビルドしてください。
 
 ### ディレクトリ構成
 
@@ -72,6 +93,7 @@ src/
 │   ├── globals.css           # Tailwind CSS v4 + shadcn/ui のテーマ（VS Code Dark+ 風）
 │   └── icon.svg              # ファビコン
 ├── components/
+│   ├── analytics.tsx         # Google アナリティクスの読み込み
 │   ├── client-app.tsx        # ブラウザでだけ読み込むためのラッパー（ssr: false）
 │   ├── serial-terminal.tsx   # 画面全体（ツールバー・ターミナル・ファイル転送）
 │   ├── connection-sidebar.tsx# ポート選択・通信設定・DTR/RTS・接続ボタン
@@ -79,8 +101,10 @@ src/
 │   ├── transfer-panel.tsx    # ファイル転送の進み具合
 │   └── ui/                   # shadcn/ui のコンポーネント
 ├── hooks/
+│   ├── use-analytics-notice.ts # 計測についてのお知らせ（初回のみ）
 │   └── use-serial.ts         # Web Serial API の接続・読み書き・抜き差しの検出
 └── lib/
+    ├── analytics.ts          # 測定 ID の読み取り
     ├── serial.ts             # 通信設定・ポート名の判別・ログの整形
     └── zmodem.ts             # zmodem.js を使ったファイル転送
 ```

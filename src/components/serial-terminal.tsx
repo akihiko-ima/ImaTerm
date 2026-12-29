@@ -8,6 +8,7 @@ import { TransferPanel } from '@/components/transfer-panel'
 import { Button } from '@/components/ui/button'
 import { Toaster } from '@/components/ui/sonner'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { useAnalyticsNotice } from '@/hooks/use-analytics-notice'
 import { isSerialSupported, useSerial, type SerialStatus } from '@/hooks/use-serial'
 import {
   DEFAULT_SERIAL_SETTINGS,
@@ -64,6 +65,7 @@ function notifyTransferResult(result: TransferResult) {
 }
 
 export default function App() {
+  useAnalyticsNotice()
   const terminalRef = useRef<Terminal | null>(null)
   const logRef = useRef<{ chunks: Uint8Array[]; size: number }>({ chunks: [], size: 0 })
   const encoder = useMemo(() => new TextEncoder(), [])
